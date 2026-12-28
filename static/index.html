@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Babblemouth</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="tray-line">
+      <label for="tray">Tray</label>
+      <input id="tray" autocomplete="off" spellcheck="false" placeholder="Type your letters" autofocus>
+      <span id="tray-count"></span>
+      <button id="clear-tray" type="button">Clear</button>
+      <button id="add-word" type="button" title="Add any word to your dictionary">Add word</button>
+    </div>
+    <div id="played"></div>
+  </header>
+
+  <section id="filters" aria-label="Filters">
+    <div class="group" id="view">
+      <button type="button" data-view="tray">From my tray</button>
+      <button type="button" data-view="dictionary">My dictionary</button>
+      <button type="button" data-view="rejected">Unplayable</button>
+    </div>
+    <label>Starts with <input id="starts" type="search" autocomplete="off" spellcheck="false"></label>
+    <label title="Letters in any order. Repeat a letter to require it more than once.">Contains <input id="contains" type="search" autocomplete="off" spellcheck="false"></label>
+    <span>Length
+      <input id="len-min" type="number" min="3" max="15" placeholder="3" aria-label="Minimum length">–<input id="len-max" type="number" min="3" max="15" placeholder="15" aria-label="Maximum length">
+    </span>
+    <span>Points
+      <input id="pts-min" type="number" min="0" placeholder="min" aria-label="Minimum points">–<input id="pts-max" type="number" min="0" placeholder="max" aria-label="Maximum points">
+    </span>
+    <div class="group" id="status-filter" aria-label="Status"></div>
+    <div class="group" id="kind-filter" aria-label="Function"></div>
+    <div class="group" id="resource-filter" aria-label="Harvester resource"></div>
+    <div class="group" id="pattern-filter" aria-label="Letter patterns"></div>
+    <label>Sort
+      <select id="sort">
+        <option value="alpha">Alphabetical</option>
+        <option value="points">Points</option>
+        <option value="length">Length</option>
+        <option value="status">Status</option>
+      </select>
+    </label>
+    <button id="direction" type="button"></button>
+    <button id="reset" type="button">Reset filters</button>
+  </section>
+
+  <main>
+    <p id="summary" role="status">Loading words…</p>
+    <ul id="list"></ul>
+    <button id="more" type="button" hidden>Show more</button>
+  </main>
+
+  <dialog id="editor">
+    <form method="dialog">
+      <h2></h2>
+      <label id="new-word-label">Word <input id="new-word" required autocomplete="off" spellcheck="false"></label>
+      <fieldset id="edit-kind"><legend>Function</legend></fieldset>
+      <label>Status
+        <select id="edit-status">
+          <option value="unknown">Unknown</option>
+          <option value="seen">Seen</option>
+          <option value="learned">Learned</option>
+          <option value="mastered">Mastered</option>
+        </select>
+      </label>
+      <fieldset id="edit-resources"><legend>Resources</legend></fieldset>
+      <fieldset id="edit-stats">
+        <legend>Stats</legend>
+        <p class="hint" id="stat-hint"></p>
+        <div id="stat-rows"></div>
+        <button id="add-stat" type="button">Add stat</button>
+      </fieldset>
+      <label class="notes">Notes <textarea id="edit-notes" rows="2"></textarea></label>
+      <div class="dialog-actions">
+        <button value="cancel" type="button" id="cancel">Cancel</button>
+        <button value="save" type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <datalist id="stat-names"></datalist>
+  <div id="error" role="alert" hidden></div>
+</body>
+</html>

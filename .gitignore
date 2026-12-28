@@ -1,0 +1,4 @@
+__pycache__/
+# Personal dictionary data and its backups
+data/*.db
+data/*.db-journal
